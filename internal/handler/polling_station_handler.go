@@ -9,7 +9,8 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
 	dbq "github.com/valentineejk/voters_api/database/sqlc"
-	"github.com/valentineejk/voters_api/helpers"
+
+	"github.com/valentineejk/voters_api/internal/helpers"
 	"github.com/valentineejk/voters_api/internal/model"
 )
 
