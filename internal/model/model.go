@@ -15,11 +15,31 @@ type Voter struct {
 
 type RegisterVoterRequest struct {
 	FullName string `json:"full_name" binding:"required,min=3"`
-	NIN      string `json:"nin" binding:"required"`
+	NIN      string `json:"nin" binding:"required,len=11,numeric"`
 	DOB      string `json:"dob" binding:"required"`
 	State    string `json:"state" binding:"required"`
 	Lga      string `json:"lga" binding:"required"`
-	Phone    string `json:"phone" binding:"required"`
+	Phone    string `json:"phone" binding:"required,min=11"`
+}
+
+type RegisterUserRequest struct {
+	Email    string `json:"email" binding:"required,email"`
+	Password string `json:"password" binding:"required,min=8"`
+}
+
+// omitempty
+type RegisterUserResponse struct {
+	Email string `json:"email" binding:"required,email"`
+}
+
+type LoginUserRequest struct {
+	Email    string `json:"email" binding:"required,email"`
+	Password string `json:"password" binding:"required,min=8"`
+}
+
+// omitempty
+type LoginUserResponse struct {
+	Email string `json:"email" binding:"required,email"`
 }
 
 type PaginatedMeta struct {
@@ -54,4 +74,11 @@ type CreatePollingStationRequest struct {
 	Address   string   `json:"address"`
 	Latitude  *float64 `json:"latitude"`
 	Longitude *float64 `json:"longitude"`
+}
+type UpdateVoterStatusRequest struct {
+	Status string `json:"status" binding:"required"`
+}
+
+type RefreshToken struct {
+	RefreshToken string `json:"refresh_token" binding:"required"`
 }

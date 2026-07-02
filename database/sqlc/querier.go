@@ -22,6 +22,14 @@ type Querier interface {
 	ListPollingStations(ctx context.Context, arg ListPollingStationsParams) ([]PollingStation, error)
 	ListVoters(ctx context.Context, arg ListVotersParams) ([]Voter, error)
 	UpdatePollingStationStatus(ctx context.Context, arg UpdatePollingStationStatusParams) (PollingStation, error)
+	CreateRefreshToken(ctx context.Context, arg CreateRefreshTokenParams) (RefreshToken, error)
+	CreateUser(ctx context.Context, arg CreateUserParams) (User, error)
+	GetRefreshToken(ctx context.Context, tokenHash string) (RefreshToken, error)
+	GetUserByEmail(ctx context.Context, email string) (User, error)
+	GetUserByID(ctx context.Context, id string) (User, error)
+	GetVoterByVoterID(ctx context.Context, id string) (Voter, error)
+	RevokeAllUserTokens(ctx context.Context, userID string) error
+	RevokeRefreshToken(ctx context.Context, id string) error
 	UpdateVoterStatus(ctx context.Context, arg UpdateVoterStatusParams) (Voter, error)
 }
 
